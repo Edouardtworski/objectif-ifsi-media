@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Médiathèque · Objectif IFSI</title>
 <meta name="description" content="Vidéos et podcasts sélectionnés pour préparer la sélection IFSI (formation professionnelle continue).">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0e5a62">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Médiathèque">
@@ -39,7 +40,7 @@ h2{font-size:22px;margin:26px 0 4px}
 .media button span{width:68px;height:68px;border-radius:50%;background:rgba(14,90,98,.92);display:flex;align-items:center;justify-content:center}
 .media iframe,.pod iframe{width:100%;height:100%;border:0;display:block}
 .pod{height:152px;background:var(--soft)}
-.pod.ausha{height:200px}
+.pod.ausha{height:170px}
 .pod button{width:100%;height:100%;border:0;background:var(--soft);color:var(--pri);font:700 16px Figtree,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
 .body{padding:12px 14px 14px}
 .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px}
@@ -67,7 +68,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
 <nav><div class="in" id="tabs"></div></nav>
 <main id="list"></main>
 <footer>
-<div class="note">Chaque contenu reste chez son éditeur et se lit avec son lecteur officiel (YouTube, Ausha, Spotify). Dates vérifiées le 13/12/2026. Les vidéos plus anciennes restent justes sur le fond, mais les chiffres qu'elles citent peuvent avoir changé : vérifie un chiffre avant de le citer à l'oral.</div>
+<div class="note">Chaque contenu reste chez son éditeur et se lit avec son lecteur officiel (YouTube, Ausha). Dates vérifiées le 13/12/2026. Les vidéos plus anciennes restent justes sur le fond, mais les chiffres qu'elles citent peuvent avoir changé : vérifie un chiffre avant de le citer à l'oral.</div>
 Sélection réalisée pour Alice · Objectif IFSI
 </footer>
 
@@ -105,8 +106,7 @@ const D=[
 {c:"pod",t:"au",id:"7P07RSeLVld7",n:"Des crèches sur mesure : infirmière de nuit et jeune maman",s:"AP-HP · 50|50 concilier pro et perso",d:"12/05/2025",l:"19 min 30",w:"Comment une infirmière concilie horaires de nuit et vie de famille."},
 {c:"pod",t:"au",id:"aOE4RFQWaKed",n:"Le quotidien des personnels de nuit",s:"AP-HP · 50|50 concilier pro et perso",d:"29/04/2025",l:"17 min 40",w:"Une infirmière de nuit à Bichat raconte ce rythme particulier."},
 {c:"pod",t:"au",id:"l2Z4pS8n7RkR",n:"Soutenir les aidants",s:"AP-HP · 50|50 concilier pro et perso",d:"07/04/2025",l:"16 min 45",w:"Une infirmière en gériatrie, aussi aidante familiale."},
-{c:"pod",t:"sp",id:"1RbTQso8luCtWiwCmv6TjJ",n:"L'Hôtel-Dieu : soigner ceux qui sont loin du soin",s:"Infirmiers.com · InfiVox",d:"09/05/2025",l:"",w:"L'accès aux soins des plus précaires : un exemple concret pour un sujet sur les inégalités de santé."},
-{c:"pod",t:"sp",id:"5oVY9VePHGbbfFGBgvmmvo",n:"La voix d'une infirmière auprès des enfants en danger",s:"Infirmiers.com · InfiVox",d:"10/06/2026",l:"",w:"Le rôle infirmier dans une unité d'accueil pédiatrique enfants en danger."}
+{c:"pod",t:"au",id:"LxrneTq22Rkn",n:"Edwige Touré : arriver là où on le veut",s:"AP-HP · Santé-vous légitimes",d:"12/12/2023",l:"27 min",w:"Une cadre de santé en réanimation raconte un parcours fait de chemins détournés avant de trouver sa voie."}
 ];
 const KEY="ifsi-media:seen";let seen={};try{seen=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
@@ -133,7 +133,7 @@ list.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
  if(b.dataset.yt)src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
  else if(b.dataset.au)src=`https://player.ausha.co/?podcastId=${b.dataset.au}&display=horizontal&v=2&color=0e5a62`;
  else if(b.dataset.sp)src=`https://open.spotify.com/embed/episode/${b.dataset.sp}`;
- if(!src)return;box.innerHTML=`<iframe src="${src}" title="Lecteur" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen loading="lazy"></iframe>`});
+ if(!src)return;box.innerHTML=`<iframe src="${src}" title="Lecteur" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`});
 list.addEventListener("change",e=>{if(!e.target.matches("label.seen input"))return;const c=e.target.closest(".card");const k=c.dataset.k;if(e.target.checked)seen[k]=Date.now();else delete seen[k];save();c.classList.toggle("done",e.target.checked);const n=D.filter(x=>seen[x.t+":"+x.id]).length;document.getElementById("pbar").style.width=(100*n/D.length)+"%";document.getElementById("ptxt").textContent=`${n} / ${D.length} vus ou écoutés`});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(T[h]&&h!==cur){cur=h;render()}});
 render();
